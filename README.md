@@ -1,7 +1,9 @@
-# soft-target-distillation
+# Knowledge distillation with soft targets
 
-Knowledge distillation implemented from scratch in NumPy, on CPU, in under a
-minute of runtime.
+Compare a teacher network with two smaller students on the scikit-learn
+digits dataset. One student trains on class labels alone. The other also
+learns from the teacher's class probabilities. All three train on the CPU
+using NumPy.
 
 ## What this does and why
 
@@ -21,13 +23,21 @@ with a hand-rolled NumPy MLP, so every gradient is visible:
 1. Train a wide teacher MLP (two hidden layers) on hard labels.
 2. Train a small student MLP (one tiny hidden layer) on hard labels — the
    baseline.
-3. Train an identical student with the distillation loss
-   `alpha * CE(student, labels) + (1 - alpha) * T^2 * KL(teacher_T || student_T)`.
+3. Train an identical student with the combined distillation loss below.
 4. Compare test accuracy, parameter counts, and inference latency, and plot
    the training curves.
 
-The distilled student typically closes part of the gap to the teacher while
-being an order of magnitude smaller and measurably faster.
+Let $`p_T`$ and $`q_T`$ denote teacher and student probabilities at
+temperature $`T`$, and let $`q_1`$ denote ordinary student probabilities.
+The hard-label loss has weight $`\alpha`$.
+
+```math
+L=\alpha\,\mathrm{CE}(y,q_1)+(1-\alpha)T^2\,D_{\mathrm{KL}}(p_T\parallel q_T)
+```
+
+Compare the two students to isolate the effect of soft targets. Their
+architecture is the same, so differences in accuracy do not come from
+adding parameters.
 
 ## Code map
 
@@ -40,18 +50,7 @@ being an order of magnitude smaller and measurably faster.
 
 ## Architecture / data flow
 
-```mermaid
-flowchart LR
-    D[digits dataset] -->|train split| T[Teacher MLP 64-256-128-10]
-    T -->|frozen logits / T| S2[Student MLP 64-16-10 + KD loss]
-    D -->|hard labels| S1[Student MLP 64-16-10 baseline]
-    D -->|hard labels| S2
-    D -->|hard labels| T
-    T --> E[Evaluation: accuracy, params, latency]
-    S1 --> E
-    S2 --> E
-    E --> P[distillation_results.png + console table]
-```
+![Knowledge distillation with soft targets workflow from digits dataset to distillation_results.png + console table](docs/architecture.svg)
 
 ## Run it
 
@@ -69,6 +68,6 @@ student's ability to absorb the teacher's knowledge.
 - One known limitation of distillation, reproduced here: you still have to
   train the large teacher first, which may not be feasible in tightly
   resource-constrained environments.
-- The `T^2` factor in the loss keeps soft-target gradients comparable in
+- The $`T^2`$ factor in the loss keeps soft-target gradients comparable in
   magnitude as you raise the temperature (see Hinton et al., *Distilling the
   Knowledge in a Neural Network*, 2015: https://arxiv.org/abs/1503.02531).

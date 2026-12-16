@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="636" height="725" viewBox="0 0 636 725" role="img" aria-labelledby="title description">
+  <title id="title">Knowledge distillation with soft targets workflow from digits dataset to distillation_results.png + console table</title>
+  <desc id="description">digits dataset → Teacher MLP 64-256-128-10 (train split). Teacher MLP 64-256-128-10 → Student MLP 64-16-10 + KD loss (frozen logits / T). digits dataset → Student MLP 64-16-10 baseline (hard labels). digits dataset → Student MLP 64-16-10 + KD loss (hard labels). digits dataset → Teacher MLP 64-256-128-10 (hard labels). Teacher MLP 64-256-128-10 → Evaluation: accuracy, params, latency. Student MLP 64-16-10 baseline → Evaluation: accuracy, params, latency. Student MLP 64-16-10 + KD loss → Evaluation: accuracy, params, latency. Evaluation: accuracy, params, latency → distillation_results.png + console table.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+  </defs>
+  <rect x="1" y="1" width="634" height="723" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M131.53,50.26 C86.13,59.59 39.07,73.18 25.5,90.99 15.27,104.43 18.19,113.77 25.5,128.99 27.52,133.2 30,137.21 32.81,141" class="edge-bg"/><path d="M131.53,50.26 C86.13,59.59 39.07,73.18 25.5,90.99 15.27,104.43 18.19,113.77 25.5,128.99 27.52,133.2 30,137.21 32.81,141" class="edge"/><polygon class="arrow" points="35.53,138.63 39.53,148.78 30.07,143.35"/></g>
+    <g class="gray"><path d="M97.27,228.32 C96.7,258.05 100.64,299.16 122.5,327 126.47,332.05 130.94,336.68 135.78,340.93" class="edge-bg"/><path d="M97.27,228.32 C96.7,258.05 100.64,299.16 122.5,327 126.47,332.05 130.94,336.68 135.78,340.93" class="edge"/><polygon class="arrow" points="137.92,338.02 143.83,347.2 133.49,343.71"/></g>
+    <g class="gray"><path d="M310.21,68.37 C347.76,87.6 389.79,115.33 416.5,151.99 434.36,176.51 442.89,209.38 446.94,236.67" class="edge-bg"/><path d="M310.21,68.37 C347.76,87.6 389.79,115.33 416.5,151.99 434.36,176.51 442.89,209.38 446.94,236.67" class="edge"/><polygon class="arrow" points="450.51,236.18 448.22,246.85 443.36,237.08"/></g>
+    <g class="gray"><path d="M264.21,68.25 C269.65,75.19 274.46,82.89 277.5,90.99 308.07,172.35 292.63,275.25 278.59,335.83" class="edge-bg"/><path d="M264.21,68.25 C269.65,75.19 274.46,82.89 277.5,90.99 308.07,172.35 292.63,275.25 278.59,335.83" class="edge"/><polygon class="arrow" points="282.12,336.56 276.19,345.72 275.12,334.86"/></g>
+    <g class="gray"><path d="M183.74,68.23 C175.56,75.29 167.42,83.03 160.5,90.99 147.78,105.63 136.06,123.28 126.43,139.55" class="edge-bg"/><path d="M183.74,68.23 C175.56,75.29 167.42,83.03 160.5,90.99 147.78,105.63 136.06,123.28 126.43,139.55" class="edge"/><polygon class="arrow" points="129.7,141.1 121.44,148.24 123.44,137.51"/></g>
+    <g class="gray"><path d="M90.41,228.17 C79.23,277.96 67.71,366.85 108.5,426 119.25,441.59 133.85,454.54 149.83,465.22" class="edge-bg"/><path d="M90.41,228.17 C79.23,277.96 67.71,366.85 108.5,426 119.25,441.59 133.85,454.54 149.83,465.22" class="edge"/><polygon class="arrow" points="151.49,462.01 158.33,470.52 147.68,468.13"/></g>
+    <g class="gray"><path d="M450.49,327.25 C448.68,356.73 442,397.55 420.5,426 408.68,441.66 393.06,454.73 376.27,465.53" class="edge-bg"/><path d="M450.49,327.25 C448.68,356.73 442,397.55 420.5,426 408.68,441.66 393.06,454.73 376.27,465.53" class="edge"/><polygon class="arrow" points="378.55,468.36 367.87,470.61 374.82,462.19"/></g>
+    <g class="gray"><path d="M264.5,426.29 C264.5,436.53 264.5,447.81 264.5,458.69" class="edge-bg"/><path d="M264.5,426.29 C264.5,436.53 264.5,447.81 264.5,458.69" class="edge"/><polygon class="arrow" points="268.11,458.39 264.5,468.69 260.9,458.39"/></g>
+    <g class="gray"><path d="M264.5,549.3 C264.5,559.53 264.5,570.81 264.5,581.69" class="edge-bg"/><path d="M264.5,549.3 C264.5,559.53 264.5,570.81 264.5,581.69" class="edge"/><polygon class="arrow" points="268.11,581.4 264.5,591.7 260.9,581.4"/></g>
+    <g class="ink"><rect class="node" x="132" y="0" width="193" height="68" rx="14"/><circle class="well" cx="163" cy="34" r="20"/><use xlink:href="#i-grid" transform="translate(149.8,20.8) scale(.55)"/><text x="249.5" y="40" class="main">digits dataset</text></g>
+    <g class="violet"><rect class="node" x="0" y="152" width="201" height="76" rx="14"/><circle class="well" cx="31" cy="190" r="20"/><use xlink:href="#i-chip" transform="translate(17.8,176.8) scale(.55)"/><text x="121.5" y="184.5" class="main">Teacher MLP</text><text x="121.5" y="207.5" class="main">64-256-128-10</text></g>
+    <g class="green"><rect class="node" x="122" y="350" width="285" height="76" rx="14"/><circle class="well" cx="153" cy="388" r="20"/><use xlink:href="#i-bars" transform="translate(139.8,374.8) scale(.55)"/><text x="285.5" y="382.5" class="main">Student MLP 64-16-10 +</text><text x="285.5" y="405.5" class="main">KD loss</text></g>
+    <g class="violet"><rect class="node" x="317" y="251" width="267" height="76" rx="14"/><circle class="well" cx="348" cy="289" r="20"/><use xlink:href="#i-scale" transform="translate(334.8,275.8) scale(.55)"/><text x="471.5" y="283.5" class="main">Student MLP 64-16-10</text><text x="471.5" y="306.5" class="main">baseline</text></g>
+    <g class="violet"><rect class="node" x="136.5" y="473.01" width="256" height="76" rx="14"/><circle class="well" cx="167.5" cy="511.01" r="20"/><use xlink:href="#i-scale" transform="translate(154.3,497.81) scale(.55)"/><text x="285.5" y="505.51" class="main">Evaluation: accuracy,</text><text x="285.5" y="528.51" class="main">params, latency</text></g>
+    <g class="ink"><rect class="node" x="120" y="596.01" width="289" height="76" rx="14"/><circle class="well" cx="151" cy="634.01" r="20"/><use xlink:href="#i-grid" transform="translate(137.8,620.81) scale(.55)"/><text x="285.5" y="628.51" class="main">distillation_results.png +</text><text x="285.5" y="651.51" class="main">console table</text></g>
+    <g class="gray"><rect class="pill" x="29.5" y="94.99" width="95" height="30" rx="10"/><text x="77" y="115.59" class="badge">train split</text></g>
+    <g class="gray"><rect class="pill" x="126.5" y="274" width="145" height="30" rx="10"/><text x="199" y="294.6" class="badge">frozen logits / T</text></g>
+    <g class="gray"><rect class="pill" x="398.11" y="94.99" width="107" height="30" rx="10"/><text x="451.61" y="115.59" class="badge">hard labels</text></g>
+    <g class="gray"><rect class="pill" x="299.18" y="175" width="107" height="30" rx="10"/><text x="352.68" y="195.6" class="badge">hard labels</text></g>
+    <g class="gray"><rect class="pill" x="164.5" y="94.99" width="107" height="30" rx="10"/><text x="218" y="115.59" class="badge">hard labels</text></g>
+  </g>
+</svg>
